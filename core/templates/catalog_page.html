@@ -1,16 +1,45 @@
-<h1>Каталог</h1>
+<title>Все аниме</title>
+<h1>Все аниме</h1>
     <a href="{% url 'main_page' %}">
         Главная |
     </a>
 
-    <a href="">
-        Каталог |
+    <a href="{% url 'catalog_page' %}">
+        Все аниме |
     </a>
 
-    <a href="">
+    <a href="{% url 'contacts_page' %}">
         Контакты |
     </a>
 
-        <a href="">
-        Помощь |
-    </a>
+    <hr>
+
+<form action="" method="get">
+    <input width="200" type="text" placeholder="Ввелите называние" name="name">
+    <select name="genres">
+        <option value="" selected>Жанры</option>
+        <option value="Экшен">Экшен</option>
+        <option value="Приключения">Приключения</option>
+        <option value="Комедия">Комедия</option>
+        <option value="Драма">Драма</option>
+        <option value="Фэнтези">Фэнтези</option>
+        <option value="Фантастика">Фантастика</option>
+        <option value="Романтика">Романтика</option>
+        <option value="Повседневность">Повседневность</option>
+        <option value="Ужасы">Ужасы</option>
+        <option value="Исекай">Исекай</option>
+        <option value="Этти">Этти</option>
+    </select>
+    <button type="submit">Искать</button>
+</form>
+
+{% for item in anime_list %}
+<h2>{{ item.name }} </h2>
+<img src="{{ item.image }}" width="250" height="300">
+<br>
+<br>
+<button>
+  <a href="{% url 'error_page' %}">Смотреть</a>
+</button>
+<hr>
+{% endfor %}
